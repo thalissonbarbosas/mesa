@@ -69,6 +69,18 @@ ThemeData buildTheme() {
         textStyle: const TextStyle(fontFamily: fontFamily, fontSize: 15, fontWeight: FontWeight.w600),
       ),
     ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: SegmentedButton.styleFrom(
+        backgroundColor: AppColors.card,
+        foregroundColor: AppColors.muted,
+        selectedBackgroundColor: AppColors.accent,
+        selectedForegroundColor: AppColors.onAccent,
+        minimumSize: const Size(48, 48),
+        side: const BorderSide(color: AppColors.line),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusControl)),
+        textStyle: const TextStyle(fontFamily: fontFamily, fontSize: 15, fontWeight: FontWeight.w600),
+      ),
+    ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         foregroundColor: AppColors.accent,

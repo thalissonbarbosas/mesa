@@ -34,11 +34,11 @@ class MesaNavBar extends StatelessWidget {
         child: SizedBox(
           height: 72,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(8, 8, 12, 8),
+            padding: const EdgeInsets.all(8),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                for (var i = 0; i < items.length; i++) Expanded(child: _tab(i)),
+                Expanded(child: _tab(0)),
                 const SizedBox(width: 8),
                 FilledButton.icon(
                   style: FilledButton.styleFrom(padding: const EdgeInsets.fromLTRB(10, 0, 14, 0)),
@@ -46,6 +46,8 @@ class MesaNavBar extends StatelessWidget {
                   icon: const Icon(Icons.add_rounded),
                   label: const Text('Novo jogo', textScaler: TextScaler.noScaling),
                 ),
+                const SizedBox(width: 8),
+                Expanded(child: _tab(1)),
               ],
             ),
           ),

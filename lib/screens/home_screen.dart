@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../scope.dart';
 import '../widgets/nav_bar.dart';
-import 'finished_tab.dart';
 import 'matches_tab.dart';
 import 'picker_screen.dart';
 import 'settings_tab.dart';
@@ -17,28 +16,38 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   static const _items = [
     NavItem('Partidas', Icons.scoreboard_outlined, Icons.scoreboard),
-    NavItem('Terminadas', Icons.emoji_events_outlined, Icons.emoji_events),
     NavItem('Ajustes', Icons.tune_outlined, Icons.tune),
   ];
 
   int _index = 0;
+  bool _finished = false;
 
   void _select(int i) {
     StoreScope.read(context).tap();
     setState(() => _index = i);
   }
 
+  void _showFinished(bool finished) {
+    StoreScope.read(context).tap();
+    setState(() => _finished = finished);
+  }
+
+  void _showActive() => setState(() {
+        _index = 0;
+        _finished = false;
+      });
+
   void _newGame() {
-    setState(() => _index = 0);
+    _showActive();
     Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const PickerScreen()));
   }
 
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: _index == 0,
+      canPop: _index == 0 && !_finished,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) setState(() => _index = 0);
+        if (!didPop) _showActive();
       },
       child: Scaffold(
         body: SafeArea(
@@ -46,7 +55,10 @@ class _HomeScreenState extends State<HomeScreen> {
           child: IndexedStack(
             index: _index,
             sizing: StackFit.expand,
-            children: const [MatchesTab(), FinishedTab(), SettingsTab()],
+            children: [
+              MatchesTab(finished: _finished, onFinishedChanged: _showFinished),
+              const SettingsTab(),
+            ],
           ),
         ),
         bottomNavigationBar: MesaNavBar(

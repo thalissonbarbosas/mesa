@@ -7,7 +7,7 @@ Marcador de pontos em Flutter, Android primeiro, dados só no aparelho (`shared_
 - `lib/games.dart`: os 50 jogos, cada um só uma configuração.
 - `lib/models.dart` e `lib/logic.dart`: estado da partida, regras de vitória e cálculos.
 - `lib/store.dart`: salvar, carregar, desfazer e histórico.
-- `lib/screens/home_screen.dart`: menu de baixo com `matches_tab`, `finished_tab`, `settings_tab` e o botão Novo jogo.
+- `lib/screens/home_screen.dart`: menu de baixo com `matches_tab` (em andamento e terminadas), Novo jogo no meio e `settings_tab`.
 - `lib/screens/`: `duel_screen` (truco, sueca), `counter_screen` (vida, níveis, fichas, meta), `sheet_screen` (rodadas: buraco, uno), `categories_screen` (yahtzee, 7 wonders).
 - `docs/pesquisa.md`: queixas dos usuários e verificação das regras.
 

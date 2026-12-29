@@ -161,7 +161,7 @@ void main() {
     expect(find.text('Lia venceu'), findsNothing);
   });
 
-  testWidgets('o menu separa terminadas e ajustes', (tester) async {
+  testWidgets('partidas separa terminadas, e ajustes fica no menu', (tester) async {
     final store = await openApp(tester, seed: seedTruco);
     await tester.tap(find.text('Terminadas'));
     await tester.pumpAndSettle();
@@ -182,14 +182,21 @@ void main() {
     expect(store.haptics, isFalse);
   });
 
-  testWidgets('voltar em outra aba leva para as partidas', (tester) async {
+  testWidgets('voltar leva para as partidas em andamento', (tester) async {
     await openApp(tester, seed: seedTruco);
-    await tester.tap(find.text('Ajustes'));
-    await tester.pumpAndSettle();
-    expect(find.text('Em andamento'), findsNothing);
-    await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
-    expect(find.text('Em andamento'), findsOneWidget);
+    for (final place in ['Ajustes', 'Terminadas']) {
+      await tester.tap(find.text(place));
+      await tester.pumpAndSettle();
+      expect(find.byType(ScorePlates), findsNothing);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byType(ScorePlates), findsOneWidget);
+    }
+  });
+
+  testWidgets('novo jogo fica no meio do menu', (tester) async {
+    await openApp(tester);
+    expect(tester.getCenter(find.byType(FilledButton)).dx, closeTo(393 / 2, 1));
   });
 
   testWidgets('a marca do topo usa as cores do ícone sobre o fundo claro', (tester) async {
