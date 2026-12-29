@@ -1,0 +1,64 @@
+name: Play Store
+
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: versionCode, maior que o último enviado
+        required: true
+      versao:
+        description: Versão que a pessoa vê, como 1.0.0
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  aab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BUILD: ${{ inputs.build }}
+      VERSAO: ${{ inputs.versao }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          cache: true
+      - name: Gerar projeto Android
+        run: |
+          flutter create --platforms=android --org com.thalissonbarbosa --project-name mesa .
+          sed -i 's/android:label="[^"]*"/android:label="Mesa"/' android/app/src/main/AndroidManifest.xml
+      - run: flutter pub get
+      - run: dart run flutter_launcher_icons
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+      - run: flutter build appbundle --release --build-number="$BUILD" --build-name="$VERSAO"
+      - name: Assinar com a chave de envio
+        env:
+          CHAVE: ${{ secrets.PLAY_KEYSTORE_BASE64 }}
+          SENHA: ${{ secrets.PLAY_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          [ -n "$CHAVE" ] || { echo "::error::Falta o secret PLAY_KEYSTORE_BASE64"; exit 1; }
+          umask 077
+          base64 -d <<< "$CHAVE" > "$RUNNER_TEMP/play.keystore"
+          mkdir -p dist
+          cp build/app/outputs/bundle/release/app-release.aab dist/mesa.aab
+          zip -qd dist/mesa.aab 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/MANIFEST.MF'
+          jarsigner -keystore "$RUNNER_TEMP/play.keystore" -storepass:env SENHA dist/mesa.aab upload
+          rm "$RUNNER_TEMP/play.keystore"
+          keytool -printcert -jarfile dist/mesa.aab | grep "CN=mesa upload"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: aab
+          path: dist/mesa.aab
+          if-no-files-found: error
+          retention-days: 14
