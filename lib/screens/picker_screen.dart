@@ -4,6 +4,7 @@ import '../games.dart';
 import '../models.dart';
 import '../theme.dart';
 import '../widgets/game_icon.dart';
+import '../widgets/tab_page.dart';
 import 'setup_screen.dart';
 
 class PickerScreen extends StatefulWidget {
@@ -42,22 +43,10 @@ class _PickerScreenState extends State<PickerScreen> {
     for (final c in categoriesOrder) {
       final items = list.where((g) => g.category == c).toList();
       if (items.isEmpty) continue;
-      sections.add(Padding(
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 6),
-        child: Text(c.toUpperCase(), style: labelStyle),
-      ));
-      for (final g in items) {
-        sections.add(_GameTile(g));
-      }
+      sections.addAll([SectionLabel(c), _GameGroup(items)]);
     }
     if (q.isEmpty && cat == null) {
-      sections.add(const Padding(
-        padding: EdgeInsets.fromLTRB(20, 18, 20, 6),
-        child: Text('OUTRO JOGO', style: labelStyle),
-      ));
-      for (final g in freeGames) {
-        sections.add(_GameTile(g));
-      }
+      sections.addAll(const [SectionLabel('Outro jogo'), _GameGroup(freeGames)]);
     }
     if (sections.isEmpty) {
       sections.add(const Padding(
@@ -108,13 +97,38 @@ class _PickerScreenState extends State<PickerScreen> {
         selected: selected,
         onSelected: (_) => onTap(),
         showCheckmark: false,
-        selectedColor: AppColors.ink,
+        selectedColor: AppColors.accent,
         backgroundColor: AppColors.card,
         side: const BorderSide(color: AppColors.line),
         labelStyle: TextStyle(
           fontFamily: fontFamily,
           fontWeight: FontWeight.w600,
-          color: selected ? AppColors.bg : AppColors.ink,
+          color: selected ? AppColors.onAccent : AppColors.ink,
+        ),
+      ),
+    );
+  }
+}
+
+class _GameGroup extends StatelessWidget {
+  final List<GameDef> games;
+  const _GameGroup(this.games);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Material(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(radiusCard),
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          children: [
+            for (final (i, g) in games.indexed) ...[
+              if (i > 0) const Divider(indent: 68),
+              _GameTile(g),
+            ],
+          ],
         ),
       ),
     );
@@ -127,42 +141,38 @@ class _GameTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
-      child: Material(
-        color: AppColors.card,
-        borderRadius: BorderRadius.circular(16),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => SetupScreen(game: g))),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
-            child: Row(
-              children: [
-                GameIcon(g.id),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+    return InkWell(
+      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => SetupScreen(game: g))),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          children: [
+            GameIcon(g.id),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
                     children: [
-                      Text(g.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                      const SizedBox(height: 3),
-                      Text(g.summary,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 13, color: AppColors.muted, height: 1.3)),
+                      Expanded(
+                        child: Text(g.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(g.mode, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
                     ],
                   ),
-                ),
-                const SizedBox(width: 10),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(color: AppColors.soft, borderRadius: BorderRadius.circular(8)),
-                  child: Text(g.mode, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
-                ),
-              ],
+                  const SizedBox(height: 4),
+                  Text(
+                    g.summary,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 13, color: AppColors.muted, height: 1.3),
+                  ),
+                ],
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );

@@ -115,7 +115,7 @@ class _NumberPadState extends State<_NumberPad> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(widget.title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+            Text(widget.title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
             if (widget.subtitle != null)
               Padding(
                 padding: const EdgeInsets.only(top: 2),
@@ -218,7 +218,7 @@ Future<bool> confirm(BuildContext context, String title, String message, {String
   final r = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
-      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
       content: Text(message),
       actions: [
         TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancelar')),
@@ -241,7 +241,7 @@ Future<bool> showWinner(BuildContext context, String text, {String again = 'Joga
     context: context,
     builder: (c) => AlertDialog(
       icon: const Icon(Icons.emoji_events_outlined, size: 40, color: AppColors.accent),
-      title: Text(text, textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 26)),
+      title: Text(text, textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 26)),
       actions: [
         TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Ver placar')),
         FilledButton(
@@ -267,7 +267,7 @@ void showHistory(BuildContext context, Session s) {
           children: [
             const Padding(
               padding: EdgeInsets.fromLTRB(20, 0, 20, 8),
-              child: Text('Histórico', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+              child: Text('Histórico', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
             ),
             Expanded(
               child: s.log.isEmpty
@@ -295,7 +295,7 @@ Future<void> renamePlayers(BuildContext context, Session s) async {
   final ok = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
-      title: const Text('Nomes', style: TextStyle(fontWeight: FontWeight.w700)),
+      title: const Text('Nomes', style: TextStyle(fontWeight: FontWeight.w600)),
       content: SizedBox(
         width: 320,
         child: SingleChildScrollView(
@@ -400,7 +400,7 @@ class GameAppBar extends StatelessWidget implements PreferredSizeWidget {
               showDialog(
                 context: context,
                 builder: (c) => AlertDialog(
-                  title: Text(g.name, style: const TextStyle(fontWeight: FontWeight.w700)),
+                  title: Text(g.name, style: const TextStyle(fontWeight: FontWeight.w600)),
                   content: Text([g.summary, if (g.note != null) g.note!].join('\n\n')),
                   actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('Fechar'))],
                 ),

@@ -1,20 +1,24 @@
 import 'package:flutter/material.dart';
 
-/// Estilo "Grafite": minimalista, claro, um único destaque.
 class AppColors {
-  static const bg = Color(0xFFF5F5F2);
-  static const ink = Color(0xFF16161A);
-  static const muted = Color(0xFF5C5C57);
-  static const line = Color(0xFFDADAD4);
+  static const bg = Color(0xFFF4F6F9);
+  static const ink = Color(0xFF141A24);
+  static const muted = Color(0xFF566070);
+  static const line = Color(0xFFDAE1EA);
   static const card = Color(0xFFFFFFFF);
-  static const soft = Color(0xFFEDEDE8);
+  static const soft = Color(0xFFE6EDF6);
   static const accent = Color(0xFF1F3C62);
   static const danger = Color(0xFFC8321A);
   static const highlight = Color(0xFF6FB4E8);
   static const onAccent = Color(0xFFFFFFFF);
+  static const onAccentMuted = Color(0xFFC6D3E3);
+  static const onAccentOff = Color(0xFF8A9DB8);
 }
 
 const fontFamily = 'SpaceGrotesk';
+
+const radiusCard = 20.0;
+const radiusControl = 14.0;
 
 ThemeData buildTheme() {
   final base = ThemeData(
@@ -23,8 +27,8 @@ ThemeData buildTheme() {
     scaffoldBackgroundColor: AppColors.bg,
     colorScheme: ColorScheme.fromSeed(
       seedColor: AppColors.accent,
-      primary: AppColors.ink,
-      onPrimary: AppColors.bg,
+      primary: AppColors.accent,
+      onPrimary: AppColors.onAccent,
       secondary: AppColors.accent,
       onSecondary: AppColors.onAccent,
       surface: AppColors.bg,
@@ -41,33 +45,45 @@ ThemeData buildTheme() {
       centerTitle: false,
       titleTextStyle: TextStyle(
         fontFamily: fontFamily,
-        fontSize: 22,
-        fontWeight: FontWeight.w700,
+        fontSize: 20,
+        fontWeight: FontWeight.w600,
         color: AppColors.ink,
       ),
     ),
     dividerTheme: const DividerThemeData(color: AppColors.line, thickness: 1, space: 1),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: AppColors.ink,
-        foregroundColor: AppColors.bg,
+        backgroundColor: AppColors.accent,
+        foregroundColor: AppColors.onAccent,
         minimumSize: const Size(48, 56),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusControl)),
         textStyle: const TextStyle(fontFamily: fontFamily, fontSize: 17, fontWeight: FontWeight.w600),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        foregroundColor: AppColors.ink,
+        foregroundColor: AppColors.accent,
         minimumSize: const Size(48, 48),
         side: const BorderSide(color: AppColors.line),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusControl)),
+        textStyle: const TextStyle(fontFamily: fontFamily, fontSize: 15, fontWeight: FontWeight.w600),
+      ),
+    ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: SegmentedButton.styleFrom(
+        backgroundColor: AppColors.card,
+        foregroundColor: AppColors.muted,
+        selectedBackgroundColor: AppColors.accent,
+        selectedForegroundColor: AppColors.onAccent,
+        minimumSize: const Size(48, 48),
+        side: const BorderSide(color: AppColors.line),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusControl)),
         textStyle: const TextStyle(fontFamily: fontFamily, fontSize: 15, fontWeight: FontWeight.w600),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
-        foregroundColor: AppColors.ink,
+        foregroundColor: AppColors.accent,
         textStyle: const TextStyle(fontFamily: fontFamily, fontSize: 15, fontWeight: FontWeight.w600),
       ),
     ),
@@ -76,16 +92,16 @@ ThemeData buildTheme() {
       fillColor: AppColors.card,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(radiusControl),
         borderSide: const BorderSide(color: AppColors.line),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(radiusControl),
         borderSide: const BorderSide(color: AppColors.line),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: AppColors.ink, width: 1.5),
+        borderRadius: BorderRadius.circular(radiusControl),
+        borderSide: const BorderSide(color: AppColors.accent, width: 1.5),
       ),
     ),
     bottomSheetTheme: const BottomSheetThemeData(
@@ -98,7 +114,8 @@ ThemeData buildTheme() {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
     ),
     snackBarTheme: const SnackBarThemeData(
-      backgroundColor: AppColors.ink,
+      backgroundColor: AppColors.accent,
+      actionTextColor: AppColors.highlight,
       behavior: SnackBarBehavior.floating,
     ),
   );
@@ -119,8 +136,7 @@ TextStyle numStyle(double size, {Color color = AppColors.ink, FontWeight weight 
 
 const labelStyle = TextStyle(
   fontFamily: fontFamily,
-  fontSize: 12,
+  fontSize: 14,
   fontWeight: FontWeight.w600,
-  letterSpacing: 0.6,
   color: AppColors.muted,
 );

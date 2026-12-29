@@ -7,6 +7,7 @@ Marcador de pontos em Flutter, Android primeiro, dados só no aparelho (`shared_
 - `lib/games.dart`: os 50 jogos, cada um só uma configuração.
 - `lib/models.dart` e `lib/logic.dart`: estado da partida, regras de vitória e cálculos.
 - `lib/store.dart`: salvar, carregar, desfazer e histórico.
+- `lib/screens/home_screen.dart`: menu de baixo com `matches_tab` (em andamento e terminadas), Novo jogo no meio e `settings_tab`.
 - `lib/screens/`: `duel_screen` (truco, sueca), `counter_screen` (vida, níveis, fichas, meta), `sheet_screen` (rodadas: buraco, uno), `categories_screen` (yahtzee, 7 wonders).
 - `docs/pesquisa.md`: queixas dos usuários e verificação das regras.
 
@@ -21,7 +22,8 @@ Marcador de pontos em Flutter, Android primeiro, dados só no aparelho (`shared_
 ## Boas práticas
 
 - Cores só por `AppColors` em `lib/theme.dart`; não acrescente `Color(0x...)` solto em tela (restam alguns cinzas nas planilhas). `accent` é o destaque, `danger` é só erro, `highlight` é o líder nos totais.
-- Visual Grafite: minimalista, claro, destaque azul-marinho, fonte Space Grotesk.
+- Visual claro, neutros azulados, destaque azul-marinho, fonte Space Grotesk. A marca são duas placas e um ponto (`lib/widgets/brand.dart`), e a partida mais recente usa a mesma forma no placar.
+- Ícone do launcher: `adaptive_icon_foreground_inset: 2` no `pubspec.yaml`; o padrão de 16% encolhe o símbolo.
 - Texto da interface em português, sem exclamação e sem ponto final em rótulos.
 - Uma responsabilidade por arquivo; telas só montam widgets, regra fica fora delas.
 - Sem comentários no código: o nome e uma função menor carregam o sentido. O motivo vai na descrição do PR.

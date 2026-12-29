@@ -114,7 +114,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
 
     return KeepAwake(
       child: Scaffold(
-        appBar: GameAppBar(session: s, subtitle: 'Toque para anotar · segure para apagar', onEnd: () => _end(s)),
+        appBar: GameAppBar(session: s, subtitle: 'Segure para apagar', onEnd: () => _end(s)),
         body: SafeArea(
           top: false,
           child: LayoutBuilder(builder: (context, box) {
@@ -228,11 +228,11 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                           padding: const EdgeInsets.only(left: 14),
                           alignment: Alignment.centerLeft,
                           decoration: const BoxDecoration(
-                            color: AppColors.ink,
+                            color: AppColors.accent,
                             borderRadius: BorderRadius.horizontal(left: Radius.circular(20)),
                           ),
                           child: const Text('Total',
-                              style: TextStyle(color: Color(0xFFCFCFCA), fontSize: 14, fontWeight: FontWeight.w600)),
+                              style: TextStyle(color: AppColors.onAccentMuted, fontSize: 14, fontWeight: FontWeight.w600)),
                         ),
                       ],
                     ),
@@ -252,7 +252,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                                   for (var i = 0; i < n; i++)
                                     SizedBox(
                                       width: colW,
-                                      child: Text(s.players[i].toUpperCase(),
+                                      child: Text(s.players[i],
                                           textAlign: TextAlign.center,
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
@@ -272,7 +272,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                               height: totalH,
                               width: cellsW,
                               decoration: const BoxDecoration(
-                                color: AppColors.ink,
+                                color: AppColors.accent,
                                 borderRadius: BorderRadius.horizontal(right: Radius.circular(20)),
                               ),
                               child: Row(
@@ -287,7 +287,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                                           style: numStyle(28,
                                               color: anyFilled && totals[i] == best
                                                   ? AppColors.highlight
-                                                  : AppColors.bg),
+                                                  : AppColors.onAccent),
                                         ),
                                       ),
                                     ),

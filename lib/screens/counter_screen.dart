@@ -275,7 +275,7 @@ class _PlayerCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: leading ? AppColors.ink : bg, width: 2),
+        border: Border.all(color: leading ? AppColors.accent : bg, width: 2),
       ),
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
       child: Column(
@@ -286,7 +286,7 @@ class _PlayerCard extends StatelessWidget {
                 child: Text(name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: big ? 20 : 16, fontWeight: FontWeight.w700, color: fg)),
+                    style: TextStyle(fontSize: big ? 20 : 16, fontWeight: FontWeight.w600, color: fg)),
               ),
               if (tag != null)
                 Text(tag, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: sub)),
@@ -326,7 +326,7 @@ class _PlayerCard extends StatelessWidget {
                         ),
                         child: Text(
                           '${secDef.sumLabel ?? 'total'} ${formatInt(value + secondary)}',
-                          style: TextStyle(fontSize: big ? 20 : 16, fontWeight: FontWeight.w700, color: fg, fontFeatures: tabular),
+                          style: TextStyle(fontSize: big ? 20 : 16, fontWeight: FontWeight.w600, color: fg, fontFeatures: tabular),
                         ),
                       ),
                   ],
@@ -341,10 +341,13 @@ class _PlayerCard extends StatelessWidget {
                 children: [
                   _small('−', 'Tirar ${secDef.label}', () => onSecondary(-1), fg),
                   Expanded(
-                    child: Text(
-                      '${secDef.label} ${formatInt(secondary)}${secDef.loseAt != null ? '/${secDef.loseAt}' : ''}',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: fg, fontFeatures: tabular),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        '${secDef.label}\n${formatInt(secondary)}${secDef.loseAt != null ? '/${secDef.loseAt}' : ''}',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: fg, fontFeatures: tabular),
+                      ),
                     ),
                   ),
                   _small('+', 'Somar ${secDef.label}', () => onSecondary(1), fg),
@@ -380,8 +383,8 @@ class _PlayerCard extends StatelessWidget {
   }
 
   Widget _btn(String text, String label, VoidCallback onTap, bool primary) {
-    final bg = primary ? (winner ? AppColors.onAccent : AppColors.ink) : AppColors.soft;
-    final fg = primary ? (winner ? AppColors.accent : AppColors.bg) : AppColors.ink;
+    final bg = primary ? (winner ? AppColors.onAccent : AppColors.accent) : AppColors.soft;
+    final fg = primary ? (winner ? AppColors.accent : AppColors.onAccent) : AppColors.accent;
     return Semantics(
       button: true,
       label: '$label $name',
