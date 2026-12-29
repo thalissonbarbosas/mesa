@@ -4,7 +4,33 @@ import 'package:mesa/games.dart';
 import 'package:mesa/main.dart';
 import 'package:mesa/models.dart';
 import 'package:mesa/store.dart';
+import 'package:mesa/theme.dart';
+import 'package:mesa/widgets/brand.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+Future<Store> openApp(WidgetTester tester, {void Function(Store)? seed}) async {
+  tester.view.devicePixelRatio = 1;
+  tester.view.physicalSize = const Size(393, 830);
+  addTearDown(tester.view.reset);
+  SharedPreferences.setMockInitialValues({});
+  final store = Store();
+  await store.load();
+  seed?.call(store);
+  await tester.pumpWidget(PlacarApp(store: store));
+  await tester.pumpAndSettle();
+  return store;
+}
+
+void seedTruco(Store store) {
+  final truco = gameById('truco_paulista');
+  final finished = store.create(truco, ['Lia', 'Caio'], 12, 0);
+  store.finish(finished, 'Lia venceu');
+  final active = store.create(truco, ['Nós', 'Eles'], 12, 0);
+  store.update(active, {
+    'scores': [9, 7],
+    'wins': [0, 0],
+  });
+}
 
 void main() {
   group('lista de jogos', () {
@@ -116,16 +142,61 @@ void main() {
   });
 
   testWidgets('app abre na tela inicial', (tester) async {
-    SharedPreferences.setMockInitialValues({});
-    final store = Store();
-    await store.load();
-    await tester.pumpWidget(PlacarApp(store: store));
-    await tester.pumpAndSettle();
+    await openApp(tester);
     expect(find.text('Mesa'), findsOneWidget);
-    expect(find.text('Novo jogo'), findsOneWidget);
+    expect(find.text('Nenhuma partida em andamento'), findsOneWidget);
     await tester.tap(find.text('Novo jogo'));
     await tester.pumpAndSettle();
     expect(find.text('Escolha o jogo'), findsOneWidget);
     expect(find.byType(TextField), findsOneWidget);
+  });
+
+  testWidgets('a partida mais recente aparece com o placar em placas', (tester) async {
+    await openApp(tester, seed: seedTruco);
+    final plates = find.byType(ScorePlates);
+    expect(plates, findsOneWidget);
+    for (final text in ['9', '7', 'Nós', 'Eles']) {
+      expect(find.descendant(of: plates, matching: find.text(text)), findsOneWidget);
+    }
+    expect(find.text('Lia venceu'), findsNothing);
+  });
+
+  testWidgets('o menu separa terminadas e ajustes', (tester) async {
+    final store = await openApp(tester, seed: seedTruco);
+    await tester.tap(find.text('Terminadas'));
+    await tester.pumpAndSettle();
+    expect(find.text('Lia venceu'), findsOneWidget);
+    expect(find.byType(ScorePlates), findsNothing);
+
+    await tester.tap(find.text('Limpar'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Apagar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Nenhuma partida terminada'), findsOneWidget);
+    expect(store.sessions.length, 1);
+
+    await tester.tap(find.text('Ajustes'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Vibrar ao tocar'));
+    await tester.pumpAndSettle();
+    expect(store.haptics, isFalse);
+  });
+
+  testWidgets('voltar em outra aba leva para as partidas', (tester) async {
+    await openApp(tester, seed: seedTruco);
+    await tester.tap(find.text('Ajustes'));
+    await tester.pumpAndSettle();
+    expect(find.text('Em andamento'), findsNothing);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Em andamento'), findsOneWidget);
+  });
+
+  testWidgets('a marca do topo usa as cores do ícone sobre o fundo claro', (tester) async {
+    await openApp(tester, seed: seedTruco);
+    final colors = tester
+        .widgetList<Container>(find.descendant(of: find.byType(MesaMark), matching: find.byType(Container)))
+        .map((c) => (c.decoration! as BoxDecoration).color);
+    expect(colors, [AppColors.accent, AppColors.highlight, AppColors.accent]);
   });
 }
