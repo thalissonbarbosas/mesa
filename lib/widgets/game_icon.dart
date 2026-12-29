@@ -89,7 +89,7 @@ class GameIcon extends StatelessWidget {
     this.gameId, {
     super.key,
     this.size = 44,
-    this.color = AppColors.ink,
+    this.color = AppColors.accent,
     this.background = AppColors.soft,
   });
 

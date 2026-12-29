@@ -208,7 +208,7 @@ class _TeamHalf extends StatelessWidget {
                 child: Text(name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: fg)),
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600, color: fg)),
               ),
               if (special)
                 Container(
@@ -216,7 +216,7 @@ class _TeamHalf extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(color: AppColors.accent, borderRadius: BorderRadius.circular(8)),
                   child: Text(game.specialHandLabel ?? '',
-                      style: const TextStyle(color: AppColors.onAccent, fontSize: 12, fontWeight: FontWeight.w700)),
+                      style: const TextStyle(color: AppColors.onAccent, fontSize: 12, fontWeight: FontWeight.w600)),
                 ),
               Text('partidas: $wins', style: TextStyle(fontSize: 13, color: sub, fontFeatures: tabular)),
             ],
@@ -224,7 +224,7 @@ class _TeamHalf extends StatelessWidget {
           Expanded(
             child: Row(
               children: [
-                _circle(context, '−', 'Tirar $step', onMinus, outlined: true, color: fg),
+                _circle(context, '−', 'Tirar $step', onMinus, winner: winner),
                 Expanded(
                   child: Semantics(
                     button: true,
@@ -248,7 +248,7 @@ class _TeamHalf extends StatelessWidget {
                     ),
                   ),
                 ),
-                _circle(context, step == 1 ? '+' : '+$step', 'Somar $step', onPlus, color: fg, filled: !winner),
+                _circle(context, step == 1 ? '+' : '+$step', 'Somar $step', onPlus, winner: winner, filled: !winner),
               ],
             ),
           ),
@@ -263,11 +263,11 @@ class _TeamHalf extends StatelessWidget {
                       child: FilledButton(
                         style: FilledButton.styleFrom(
                           backgroundColor: winner ? AppColors.onAccent.withValues(alpha: 0.18) : AppColors.soft,
-                          foregroundColor: fg,
+                          foregroundColor: winner ? fg : AppColors.accent,
                           minimumSize: const Size(0, 50),
                           padding: const EdgeInsets.symmetric(horizontal: 4),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                          textStyle: const TextStyle(fontFamily: fontFamily, fontSize: 15, fontWeight: FontWeight.w700),
+                          textStyle: const TextStyle(fontFamily: fontFamily, fontSize: 15, fontWeight: FontWeight.w600),
                         ),
                         onPressed: () => onQuick(game.quickButtons[k]),
                         child: FittedBox(
@@ -294,15 +294,15 @@ class _TeamHalf extends StatelessWidget {
   }
 
   Widget _circle(BuildContext context, String text, String label, VoidCallback onTap,
-      {bool outlined = false, bool filled = false, required Color color}) {
-    final bg = filled ? AppColors.ink : Colors.transparent;
-    final fg = filled ? AppColors.bg : color;
+      {bool filled = false, required bool winner}) {
+    final bg = filled ? AppColors.accent : (winner ? Colors.transparent : AppColors.soft);
+    final fg = filled || winner ? AppColors.onAccent : AppColors.accent;
     return Semantics(
       button: true,
       label: label,
       child: Material(
         color: bg,
-        shape: CircleBorder(side: outlined || !filled ? BorderSide(color: color, width: 2) : BorderSide.none),
+        shape: CircleBorder(side: winner ? BorderSide(color: fg, width: 2) : BorderSide.none),
         child: InkWell(
           customBorder: const CircleBorder(),
           onTap: onTap,

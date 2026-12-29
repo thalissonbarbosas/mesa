@@ -118,7 +118,7 @@ class _SetupScreenState extends State<SetupScreen> {
                   const SizedBox(height: 24),
                   Row(
                     children: [
-                      Expanded(child: Text(teamsLabel.toUpperCase(), style: labelStyle)),
+                      Expanded(child: Text(teamsLabel, style: labelStyle)),
                       if (g.minPlayers != g.maxPlayers) ...[
                         _round(Icons.remove_rounded, 'Menos', count > g.minPlayers ? () => _setCount(count - 1) : null),
                         SizedBox(
@@ -150,8 +150,8 @@ class _SetupScreenState extends State<SetupScreen> {
                         Expanded(
                           child: Text(
                             g.winRule == WinRule.eliminatedOverLimit
-                                ? 'LIMITE (QUEM PASSA SAI)'
-                                : (g.winRule == WinRule.lowestWhenTargetReached ? 'FIM QUANDO ALGUÉM CHEGAR A' : 'META'),
+                                ? 'Limite (quem passa sai)'
+                                : (g.winRule == WinRule.lowestWhenTargetReached ? 'Fim quando alguém chegar a' : 'Meta'),
                             style: labelStyle,
                           ),
                         ),
@@ -180,7 +180,7 @@ class _SetupScreenState extends State<SetupScreen> {
                   ],
                   if (g.engine == Engine.counter && g.startOptions.isNotEmpty) ...[
                     const SizedBox(height: 24),
-                    Text('${g.counterLabel.toUpperCase()} NO INÍCIO', style: labelStyle),
+                    Text('${g.counterLabel[0].toUpperCase()}${g.counterLabel.substring(1)} no início', style: labelStyle),
                     const SizedBox(height: 8),
                     Wrap(
                       spacing: 8,
@@ -224,7 +224,7 @@ class _SetupScreenState extends State<SetupScreen> {
       selected: selected,
       onSelected: (_) => onTap(),
       showCheckmark: false,
-      selectedColor: AppColors.ink,
+      selectedColor: AppColors.accent,
       backgroundColor: AppColors.card,
       side: const BorderSide(color: AppColors.line),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
@@ -232,7 +232,7 @@ class _SetupScreenState extends State<SetupScreen> {
         fontFamily: fontFamily,
         fontSize: 16,
         fontWeight: FontWeight.w600,
-        color: selected ? AppColors.bg : AppColors.ink,
+        color: selected ? AppColors.onAccent : AppColors.ink,
         fontFeatures: tabular,
       ),
     );

@@ -161,11 +161,12 @@ class _SheetScreenState extends State<SheetScreen> {
         body: SafeArea(
           top: false,
           child: LayoutBuilder(builder: (context, box) {
-            const labelW = 36.0;
+            const labelW = 40.0;
+            const inset = 16.0;
             const pad = 16.0;
-            final avail = box.maxWidth - pad * 2 - labelW;
+            final avail = box.maxWidth - pad * 2 - inset * 2 - labelW;
             final colW = max(64.0, avail / n);
-            final tableW = labelW + colW * n;
+            final tableW = inset * 2 + labelW + colW * n;
             final scrollH = tableW > box.maxWidth - pad * 2;
 
             Widget header = Row(
@@ -175,7 +176,7 @@ class _SheetScreenState extends State<SheetScreen> {
                   SizedBox(
                     width: colW,
                     child: Text(
-                      s.players[i].toUpperCase(),
+                      s.players[i],
                       textAlign: TextAlign.right,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -190,7 +191,7 @@ class _SheetScreenState extends State<SheetScreen> {
 
             Widget rowsList = rounds.isEmpty
                 ? Padding(
-                    padding: const EdgeInsets.only(top: 40),
+                    padding: const EdgeInsets.fromLTRB(24, 40, 24, 0),
                     child: Text(
                       'Toque em "+ Nova ${g.roundLabel.toLowerCase()}" para anotar os pontos.',
                       textAlign: TextAlign.center,
@@ -204,6 +205,7 @@ class _SheetScreenState extends State<SheetScreen> {
                       onTap: () => _editRound(s, index: r),
                       child: Container(
                         height: 52,
+                        padding: const EdgeInsets.symmetric(horizontal: inset),
                         decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: AppColors.line))),
                         child: Row(
                           children: [
@@ -232,9 +234,21 @@ class _SheetScreenState extends State<SheetScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Padding(padding: const EdgeInsets.only(bottom: 8), child: header),
-                  const Divider(),
-                  Expanded(child: rowsList),
+                  Expanded(
+                    child: Material(
+                      color: AppColors.card,
+                      borderRadius: BorderRadius.circular(radiusCard),
+                      clipBehavior: Clip.antiAlias,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Padding(padding: const EdgeInsets.fromLTRB(inset, 16, inset, 12), child: header),
+                          const Divider(),
+                          Expanded(child: rowsList),
+                        ],
+                      ),
+                    ),
+                  ),
                   const SizedBox(height: 12),
                   _TotalsCard(
                     labelW: labelW,
@@ -342,22 +356,26 @@ class _TotalsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 14),
-      decoration: BoxDecoration(color: AppColors.ink, borderRadius: BorderRadius.circular(20)),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(color: AppColors.accent, borderRadius: BorderRadius.circular(radiusCard)),
       child: Row(
         children: [
           SizedBox(
             width: labelW,
-            child: const Padding(
-              padding: EdgeInsets.only(left: 12),
-              child: Text('Total', style: TextStyle(color: Color(0xFFCFCFCA), fontSize: 13, fontWeight: FontWeight.w600)),
+            child: const FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                'Total',
+                style: TextStyle(color: AppColors.onAccentMuted, fontSize: 14, fontWeight: FontWeight.w600),
+              ),
             ),
           ),
           for (var i = 0; i < players.length; i++)
             SizedBox(
               width: colW,
               child: Padding(
-                padding: const EdgeInsets.only(right: 4),
+                padding: const EdgeInsets.only(left: 8),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
@@ -367,10 +385,10 @@ class _TotalsCard extends StatelessWidget {
                         formatInt(totals[i]),
                         style: numStyle(players.length <= 2 ? 44 : (players.length <= 4 ? 34 : 28),
                             color: eliminated.contains(i)
-                                ? const Color(0xFF77776F)
+                                ? AppColors.onAccentOff
                                 : (winners.contains(i) || leader == i)
                                     ? AppColors.highlight
-                                    : AppColors.bg),
+                                    : AppColors.onAccent),
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -378,7 +396,7 @@ class _TotalsCard extends StatelessWidget {
                       _caption(i),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: Color(0xFFCFCFCA), fontSize: 11),
+                      style: const TextStyle(color: AppColors.onAccentMuted, fontSize: 11),
                     ),
                   ],
                 ),
@@ -470,7 +488,7 @@ class _RoundEntryState extends State<_RoundEntry> {
               Row(
                 children: [
                   Expanded(
-                    child: Text(widget.title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+                    child: Text(widget.title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
                   ),
                   if (widget.canDelete)
                     TextButton.icon(
@@ -594,7 +612,7 @@ class _HelperSheetState extends State<_HelperSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Pontos de ${widget.player}', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+              Text('Pontos de ${widget.player}', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
               const SizedBox(height: 12),
               Flexible(
                 child: ListView(
